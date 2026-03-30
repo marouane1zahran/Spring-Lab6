@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Création Utilisateur</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="wrapper">
+    <h2>Ajout d'un Utilisateur</h2>
+    <form th:action="@{/utilisateurs/enregistrer}" th:object="${personne}" method="post">
+        <label>Nom complet</label>
+        <input type="text" th:field="*{fullName}" placeholder="Saisir le nom">
+        <span class="error-msg" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></span>
+
+        <label>Adresse Email</label>
+        <input type="text" th:field="*{emailAddress}" placeholder="Saisir l'email">
+        <span class="error-msg" th:if="${#fields.hasErrors('emailAddress')}" th:errors="*{emailAddress}"></span>
+
+        <button type="submit">Valider la création</button>
+    </form>
+    <br>
+    <a th:href="@{/utilisateurs}">Retour à l'annuaire</a>
+</div>
+</body>
+</html>

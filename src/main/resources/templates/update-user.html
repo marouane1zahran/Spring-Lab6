@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mise à jour Utilisateur</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="wrapper">
+    <h2>Modification des données</h2>
+    <form th:action="@{/utilisateurs/modifier/{id}(id=${personne.id})}" th:object="${personne}" method="post">
+        <label>Nom complet</label>
+        <input type="text" th:field="*{fullName}">
+        <span class="error-msg" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></span>
+
+        <label>Adresse Email</label>
+        <input type="text" th:field="*{emailAddress}">
+        <span class="error-msg" th:if="${#fields.hasErrors('emailAddress')}" th:errors="*{emailAddress}"></span>
+
+        <button type="submit">Enregistrer les modifications</button>
+    </form>
+    <br>
+    <a th:href="@{/utilisateurs}">Annuler et retourner</a>
+</div>
+</body>
+</html>

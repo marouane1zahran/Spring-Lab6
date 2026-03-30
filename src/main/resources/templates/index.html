@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des Utilisateurs</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="wrapper">
+    <h2>Annuaire des Utilisateurs</h2>
+    <a th:href="@{/utilisateurs/nouveau}">+ Nouvel Utilisateur</a>
+    <table>
+        <thead>
+        <tr>
+            <th>Nom Complet</th>
+            <th>Adresse Email</th>
+            <th>Action 1</th>
+            <th>Action 2</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="element : ${listeUtilisateurs}">
+            <td th:text="${element.fullName}"></td>
+            <td th:text="${element.emailAddress}"></td>
+            <td>
+                <a th:href="@{/utilisateurs/editer/{id}(id=${element.id})}">Éditer</a>
+            </td>
+            <td>
+                <a th:href="@{/utilisateurs/supprimer/{id}(id=${element.id})}">Effacer</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
